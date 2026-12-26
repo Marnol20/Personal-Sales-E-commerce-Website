@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { AlertCircle, CheckCircle2, KeyRound, Loader2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useDialog } from '../../context/DialogContext';
 import { supabase } from '../../lib/supabase';
 
 export default function AdminSettingsPage() {
   const { user, adminRole } = useAuth();
+  const { confirm, showSuccess, showError } = useDialog();
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [saving, setSaving] = useState(false);
@@ -25,20 +27,31 @@ export default function AdminSettingsPage() {
       return;
     }
 
-    setSaving(true);
-    const { error: updateErr } = await supabase.auth.updateUser({
-      password: newPassword,
+    await confirm({
+      variant: 'save',
+      title: 'Update Admin Password?',
+      message: 'Are you sure you want to change your administrator account password?',
+      confirmLabel: 'Yes, Update Password',
+      onConfirm: async () => {
+        setSaving(true);
+        const { error: updateErr } = await supabase.auth.updateUser({
+          password: newPassword,
+        });
+        setSaving(false);
+
+        if (updateErr) {
+          setError(updateErr.message);
+          showError(updateErr.message);
+          return { error: updateErr.message };
+        }
+
+        setNewPassword('');
+        setConfirmPassword('');
+        setSuccess('Your administrator password has been updated.');
+        showSuccess('Your administrator password has been updated.');
+        return true;
+      },
     });
-    setSaving(false);
-
-    if (updateErr) {
-      setError(updateErr.message);
-      return;
-    }
-
-    setNewPassword('');
-    setConfirmPassword('');
-    setSuccess('Your administrator password has been updated.');
   };
 
   return (

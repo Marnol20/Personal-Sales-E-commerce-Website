@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   BrowserRouter,
   Navigate,
@@ -19,19 +19,19 @@ import PackageDetailPage from './pages/PackageDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import ReviewsPage from './pages/ReviewsPage';
-import AdminLoginPage from './pages/AdminLoginPage';
-import AdminDashboardPage from './pages/AdminDashboardPage';
-import AdminLayout from './components/admin/AdminLayout';
-import AdminOverviewPage from './pages/admin/AdminOverviewPage';
-import AdminProductsPage from './pages/admin/AdminProductsPage';
-import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
-import AdminCategoryDetailPage from './pages/admin/AdminCategoryDetailPage';
-import AdminLogoGeneratorPage from './pages/admin/AdminLogoGeneratorPage';
-import AdminReviewsPage from './pages/admin/AdminReviewsPage';
-import AdminNotificationsPage from './pages/admin/AdminNotificationsPage';
-import AdminSalespersonsPage from './pages/admin/AdminSalespersonsPage';
-import AdminUsersPage from './pages/admin/AdminUsersPage';
-import AdminSettingsPage from './pages/admin/AdminSettingsPage';
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
+const AdminOverviewPage = lazy(() => import('./pages/admin/AdminOverviewPage'));
+const AdminProductsPage = lazy(() => import('./pages/admin/AdminProductsPage'));
+const AdminCategoriesPage = lazy(() => import('./pages/admin/AdminCategoriesPage'));
+const AdminCategoryDetailPage = lazy(() => import('./pages/admin/AdminCategoryDetailPage'));
+const AdminLogoGeneratorPage = lazy(() => import('./pages/admin/AdminLogoGeneratorPage'));
+const AdminReviewsPage = lazy(() => import('./pages/admin/AdminReviewsPage'));
+const AdminNotificationsPage = lazy(() => import('./pages/admin/AdminNotificationsPage'));
+const AdminSalespersonsPage = lazy(() => import('./pages/admin/AdminSalespersonsPage'));
+const AdminUsersPage = lazy(() => import('./pages/admin/AdminUsersPage'));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage'));
 import { SalesRepProvider } from './context/SalesRepContext';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
@@ -72,6 +72,13 @@ export default function App() {
           <CartProvider>
           <BrowserRouter>
             <ScrollToTop />
+            <Suspense
+              fallback={
+                <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm font-medium text-navy-900">
+                  Loading...
+                </div>
+              }
+            >
             <Routes>
               {/* Public Customer-Facing Website */}
               <Route element={<PublicLayout onCheckout={setInquiryProduct} />}>
@@ -135,7 +142,9 @@ export default function App() {
                 <Route path="users" element={<AdminUsersPage />} />
                 <Route path="settings" element={<AdminSettingsPage />} />
               </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            </Suspense>
 
             <InquiryModal
               product={inquiryProduct}
