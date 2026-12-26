@@ -91,9 +91,11 @@ export async function enableAdminPushNotifications(adminUserId) {
   }
 
   try {
-    let subscription = await registration.pushManager.getSubscription();
+    // Wait until the service worker is fully active before subscribing to PushManager
+    const activeReg = (await navigator.serviceWorker.ready) || registration;
+    let subscription = await activeReg.pushManager.getSubscription();
     if (!subscription) {
-      subscription = await registration.pushManager.subscribe({
+      subscription = await activeReg.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY.trim()),
       });
@@ -125,9 +127,17 @@ export async function enableAdminPushNotifications(adminUserId) {
       message: 'Push notifications are enabled and registered for this device.',
     };
   } catch (err) {
+    const raw = err?.message || '';
+    if (raw.toLowerCase().includes('push service error')) {
+      return {
+        success: false,
+        error:
+          'Browser push service was blocked (common on Brave if "Use Google services for push messaging" is OFF in brave://settings/privacy, or when using Incognito/VPN). Real-time notifications & sound still work while the Admin tab is open, or try standard Chrome/Edge.',
+      };
+    }
     return {
       success: false,
-      error: err?.message || 'Failed to subscribe to Web Push notifications.',
+      error: raw || 'Failed to subscribe to Web Push notifications.',
     };
   }
 }
