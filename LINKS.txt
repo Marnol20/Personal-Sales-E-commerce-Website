@@ -1,0 +1,14 @@
+ADMIN DASHBOARD:
+https://cebuplumbing.vercel.app/admin/dashboard
+
+PUBLIC WEBSITE:
+https://cebuplumbing.vercel.app/
+
+GITHUB:
+https://github.com/Marnol20/Personal-Sales-E-commerce-Website.git
+
+VERCEL FRONTEND:
+https://vercel.com/marnol20s-projects/cebu-hiq-store
+
+SUPABASE BACKEND:
+https://supabase.com/dashboard/project/vtmtqvyxlxblfmzgdxch/editor/17679?schema=public

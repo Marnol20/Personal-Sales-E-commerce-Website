@@ -191,13 +191,19 @@ export async function showLocalSystemNotification({ title, body, url = '/admin/d
  * alerts to all subscribed admin devices. Never throws or breaks customer submissions.
  */
 export async function triggerServerAdminPush({ title, body, url, tag, type }) {
-  if (!isSupabaseConfigured || !supabase) return;
   try {
-    await supabase.functions.invoke('send-admin-push', {
-      body: { title, body, url, tag, type },
+    const res = await fetch('/api/send-admin-push', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title, body, url, tag, type }),
     });
-  } catch {
-    // Non-blocking: never fail customer inquiry or review submission
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      return { data: null, error: data?.error || `HTTP ${res.status}` };
+    }
+    return { data, error: data?.error || null };
+  } catch (err) {
+    return { data: null, error: err?.message || 'Push request failed.' };
   }
 }
 

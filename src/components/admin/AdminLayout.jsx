@@ -215,7 +215,8 @@ function AdminLayoutShell() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white pt-[env(safe-area-inset-top)]">
+          <div className="flex h-16 items-center justify-between gap-3 px-3 sm:px-6 lg:px-8">
           <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <button
               type="button"
@@ -262,6 +263,7 @@ function AdminLayoutShell() {
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-sky-300">
               {(user?.email || 'A')[0].toUpperCase()}
             </div>
+          </div>
           </div>
         </header>
 

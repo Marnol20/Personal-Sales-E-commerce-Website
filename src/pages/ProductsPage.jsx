@@ -1,17 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { getCategories, getProducts } from '../services/productService';
 import ProductGrid from '../components/ProductGrid';
+import Pagination from '../components/Pagination';
+
+const PRODUCTS_PER_PAGE = 12;
 
 export default function ProductsPage({ onInquire }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [categories, setCategories] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const listingTopRef = useRef(null);
 
   const selectedCategory = searchParams.get('category') || 'all';
   const searchQuery = searchParams.get('q') || '';
+  const pageParam = Math.max(1, Number(searchParams.get('page')) || 1);
   const [sortBy, setSortBy] = useState('featured');
 
   useEffect(() => {
@@ -27,15 +32,18 @@ export default function ProductsPage({ onInquire }) {
     };
   }, []);
 
-  const updateParams = (updates) => {
+  const updateParams = (updates, resetPage = true) => {
     const next = new URLSearchParams(searchParams);
     Object.entries(updates).forEach(([key, value]) => {
       if (!value || value === 'all') {
         next.delete(key);
       } else {
-        next.set(key, value);
+        next.set(key, String(value));
       }
     });
+    if (resetPage && updates.page === undefined) {
+      next.delete('page');
+    }
     setSearchParams(next, { replace: true });
   };
 
@@ -70,6 +78,28 @@ export default function ProductsPage({ onInquire }) {
 
     return sorted;
   }, [products, selectedCategory, searchQuery, sortBy]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE)
+  );
+  const currentPage = Math.min(pageParam, totalPages);
+  const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+  const paginatedProducts = useMemo(
+    () =>
+      filteredProducts.slice(startIndex, startIndex + PRODUCTS_PER_PAGE),
+    [filteredProducts, startIndex]
+  );
+
+  const handlePageChange = (nextPage) => {
+    const clamped = Math.max(1, Math.min(nextPage, totalPages));
+    updateParams({ page: clamped === 1 ? '' : clamped }, false);
+    if (listingTopRef.current) {
+      listingTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="bg-slate-50/60 py-10 sm:py-14">
@@ -164,19 +194,34 @@ export default function ProductsPage({ onInquire }) {
         </div>
 
         {/* Results Count */}
-        <p className="mt-6 text-xs font-medium text-slate-500">
-          Showing {filteredProducts.length}{' '}
-          {filteredProducts.length === 1 ? 'product' : 'products'}
-        </p>
+        <div ref={listingTopRef} className="scroll-mt-24 pt-6">
+          <p className="text-xs font-medium text-slate-500">
+            {filteredProducts.length === 0
+              ? 'Showing 0 products'
+              : `Showing ${startIndex + 1}–${Math.min(
+                  startIndex + PRODUCTS_PER_PAGE,
+                  filteredProducts.length
+                )} of ${filteredProducts.length} ${
+                  filteredProducts.length === 1 ? 'product' : 'products'
+                }`}
+          </p>
+        </div>
 
         {/* Product Grid */}
         {loading || filteredProducts.length > 0 ? (
           <div className="mt-4">
             <ProductGrid
-              products={filteredProducts}
+              products={paginatedProducts}
               onInquire={onInquire}
               loading={loading}
             />
+            {!loading && (
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+              />
+            )}
           </div>
         ) : (
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-10 text-center">

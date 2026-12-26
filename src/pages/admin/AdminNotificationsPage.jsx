@@ -33,6 +33,7 @@ import {
   getCurrentPushSubscription,
   isVapidConfigured,
   showLocalSystemNotification,
+  triggerServerAdminPush,
 } from '../../services/notificationService';
 
 export default function AdminNotificationsPage() {
@@ -147,10 +148,34 @@ export default function AdminNotificationsPage() {
     });
 
     if (shown) {
-      setStatusMessage('Test notification sent! Check your device notification bar.');
+      setStatusMessage('Local test notification sent! Now testing server Web Push...');
     } else {
       setStatusError(
         'Browser notification permission is not granted yet. Click "Enable Notifications" first.'
+      );
+      return;
+    }
+
+    // Also test the actual server-side Edge Function (`send-admin-push`)
+    const pushRes = await triggerServerAdminPush({
+      type: 'system',
+      title: 'CEBU PLUMBING – SERVER PUSH TEST',
+      body: 'Background Web Push from Supabase is working on this device!',
+      url: '/admin/notifications',
+      tag: `cebu-plumbing-server-test-${Date.now()}`,
+    });
+
+    if (pushRes?.error) {
+      setStatusError(
+        `Local notification worked, but Server Push failed: ${pushRes.error}. Make sure the "send-admin-push" Edge Function is deployed in Supabase with VAPID secrets and JWT Verification turned OFF.`
+      );
+    } else if (pushRes?.data?.sent > 0) {
+      setStatusMessage(
+        `Success! Server Web Push delivered to ${pushRes.data.sent} subscribed device(s).`
+      );
+    } else {
+      setStatusError(
+        'Server Push ran, but 0 devices were subscribed in Supabase `push_subscriptions`. Tap "Enable Notifications" on your phone first.'
       );
     }
   };

@@ -54,12 +54,6 @@ export const CATEGORIES = [
     image: '/services/service-7.jpg',
   },
   {
-    id: 'tank-and-storage',
-    name: 'Tank & Storage',
-    description: 'Stainless steel tanks, FRP vessels, pressure tanks, and storage tanks.',
-    image: '/services/service-3.jpg',
-  },
-  {
     id: 'pipe-and-fittings',
     name: 'Pipe & Fittings',
     description: 'High-pressure uPVC pipes, PPR pipes, valves, and plumbing fittings.',
@@ -121,42 +115,42 @@ export const SERVICES = [
     id: 'svc-pressurized-systems',
     title: 'Pressurized Systems',
     description:
-      'Design and setup of pressurized water systems using booster pumps and pressure tanks.',
+      'Design and setup of pressurized water systems using Eurostar pumps, Fiber Tank diaphragm tanks, and Varem bladder pressure tanks.',
     detailedDescription:
-      'We engineer and install pressurized water distribution systems combining booster pumps with bladder or diaphragm pressure tanks for steady, reliable water pressure on every floor.',
+      'We engineer and install complete residential and commercial pressurized water distribution systems combining Eurostar booster/jet pumps with Fiber Tank Diaphragm Type or Varem Bladder Type pressure tanks for steady, reliable water pressure on every floor.',
     options: [
-      'Bladder Type Pressure Tanks',
-      'Diaphragm Type Pressure Tanks',
-      'Capacities: 60L / 80L / 100L / 35 gal / 50 gal / 80 gal / 100 gal / 120 gal',
-      'Booster Pump Pairing & Pressure Switch Calibration',
+      'Fiber Tank – Diaphragm Type: 15 / 25 / 35 / 50 / 80 / 120 gallons',
+      'Varem Bladder Type (Horizontal): 20L / 40L / 60L',
+      'Varem Bladder Type (Vertical): 60L / 80L / 100L / 200L',
+      'Eurostar Pump Pairing & Pressure Switch Calibration',
     ],
     benefits: [
-      'Eliminates weak shower and faucet pressure',
-      'Reduces pump short-cycling and extends motor life',
-      'Reliable pressure for multi-story homes and buildings',
+      'Eliminates weak shower and faucet pressure across multi-story homes and buildings',
+      'Reduces pump short-cycling and extends motor lifespan',
+      'Properly sized tank and pump pairing for residential and commercial demand',
     ],
-    relatedCategory: 'Tank & Storage',
+    relatedCategory: 'Pressure Tanks',
     image: '/services/service-3.jpg',
   },
   {
     id: 'svc-pump-deepwell',
     title: 'Water Pump & Deep-Well Systems',
     description:
-      'Supply, installation, and servicing of water pumps and deep-well pumping systems.',
+      'Supply, installation, and servicing of Eurostar Jet, Booster, and Deep-Well water pumping systems.',
     detailedDescription:
-      'Reliable water pumping solutions for residential, agricultural, and commercial water sources—including booster, shallow-well, and deep-well pump installations.',
+      'Reliable water pumping solutions for residential, agricultural, and commercial water sources—featuring Eurostar Jet Pumps (DJM-50 to DJM-202), Booster Pumps (DKM-50), and Deep-Well Pumps (DPJ-100 to DPJ-200) from 1/2 HP to 2 HP.',
     options: [
-      'Booster Pumps',
-      'Shallow Pumps',
-      'Deep-Well Pumps',
+      'Eurostar Jet Pumps: DJM-50 (1/2 HP), DJM-75 (3/4 HP), DJM-100 (1 HP), DJM-152 (1.5 HP), DJM-202 (2 HP)',
+      'Eurostar Booster Pump: DKM-50 (1/2 HP)',
+      'Eurostar Deep-Well Pumps: DPJ-100 (1 HP), DPJ-150 (1.5 HP), DPJ-200 (2 HP)',
       'Floatless Controllers & Automated Pump Protection',
     ],
     benefits: [
-      'Proper pump sizing matched to your water source depth and flow rate',
+      'Proper horsepower sizing matched to your water source depth and flow rate',
       'Automated tank level control to prevent dry-run damage',
-      'Dependable parts and servicing support',
+      'Dependable local parts, installation, and servicing support',
     ],
-    relatedCategory: 'Pump',
+    relatedCategory: 'Eurostar Water Pumps',
     image: '/services/service-4.jpg',
   },
   {
@@ -311,7 +305,7 @@ export const WATER_SOFTENER_PACKAGES = [
     name: 'Package A',
     title: 'PACKAGE A – FULLY AUTOMATIC SOFTENER SET',
     subtitle: 'Fully Automatic Softener Set',
-    image: '/packages/package-a.png',
+    image: '/packages/package-a-real.jpg',
     freeInstallation: true,
     description:
       'A compact, single-vessel fully automatic water softening system built to reduce hard-water minerals and protect household and commercial plumbing lines.',
@@ -334,7 +328,7 @@ export const WATER_SOFTENER_PACKAGES = [
     name: 'Package B',
     title: 'PACKAGE B – 2-IN-1 SAND, CARBON & SOFTENER SET',
     subtitle: '2-in-1 Sand, Carbon & Softener Set',
-    image: '/packages/package-b.png',
+    image: '/packages/package-b-real.jpg',
     freeInstallation: true,
     description:
       'Dual-tank water treatment package combining multi-media filtration, activated carbon odor/chlorine reduction, and automatic water softening.',
@@ -358,7 +352,7 @@ export const WATER_SOFTENER_PACKAGES = [
     name: 'Package C',
     title: 'PACKAGE C – MULTI-MEDIA SAND, CARBON & SOFTENER SET (3 TANKS)',
     subtitle: 'Multi-Media Sand, Carbon & Softener Set (3 Tanks)',
-    image: '/packages/package-c.png',
+    image: '/packages/package-c-real.jpg',
     freeInstallation: true,
     description:
       'Comprehensive 3-tank whole-building water treatment system with dedicated silica sand sediment filtration, activated carbon treatment, and automatic softening.',
@@ -437,4 +431,221 @@ export const BRANDS = [
   { name: 'Wave Cyber', logo: '/brands/wave-cyber.png' },
   { name: 'RUNXIN', logo: '/brands/runxin.png' },
   { name: 'U.S. CRAFTMASTER', logo: '/brands/us-craftmaster.png' },
+];
+
+export const HOMEPAGE_CATEGORIES = [
+  {
+    slug: 'multi-media-filtration-system',
+    order: '01',
+    name: 'MULTI-MEDIA FILTRATION SYSTEM',
+    shortDescription:
+      'Complete automatic water softener and multi-media sand, carbon & softener tank sets — Packages A, B & C with FREE INSTALLATION.',
+    optionsSummary: 'Package A · Package B · Package C',
+    badge: 'Featured First',
+    image: '/categories/multi-media-filtration.jpg',
+    supabaseCategoryNames: ['multi-media filtration system', 'media filter'],
+    isPackagesCategory: true,
+  },
+  {
+    slug: 'pressure-tank-fiber-diaphragm',
+    order: '02',
+    name: 'PRESSURE TANK – FIBER TANK (DIAPHRAGM TYPE)',
+    shortDescription:
+      'Corrosion-resistant Fiber Tank Diaphragm Type pressure tanks engineered for consistent residential and commercial water pressure.',
+    optionsSummary: '15 · 25 · 35 · 50 · 80 · 120 gallons',
+    badge: 'Diaphragm Type',
+    image: '/categories/actual-pressure-tank.jpg',
+    supabaseCategoryNames: ['pressure tank – fiber tank (diaphragm type)', 'pressure tanks'],
+    optionGroups: [
+      {
+        title: 'Fiber Tank – Diaphragm Type Capacities',
+        subtitle: 'Select your preferred capacity to request a quote.',
+        items: [
+          { name: 'Fiber Tank – Diaphragm Type (15 Gallons)', detail: 'Capacity: 15 gallons', image: '/categories/actual-pressure-tank.jpg' },
+          { name: 'Fiber Tank – Diaphragm Type (25 Gallons)', detail: 'Capacity: 25 gallons', image: '/categories/actual-pressure-tank.jpg' },
+          { name: 'Fiber Tank – Diaphragm Type (35 Gallons)', detail: 'Capacity: 35 gallons', image: '/categories/actual-pressure-tank.jpg' },
+          { name: 'Fiber Tank – Diaphragm Type (50 Gallons)', detail: 'Capacity: 50 gallons', image: '/categories/actual-pressure-tank.jpg' },
+          { name: 'Fiber Tank – Diaphragm Type (80 Gallons)', detail: 'Capacity: 80 gallons', image: '/categories/actual-pressure-tank.jpg' },
+          { name: 'Fiber Tank – Diaphragm Type (120 Gallons)', detail: 'Capacity: 120 gallons', image: '/categories/actual-pressure-tank.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'pressure-tank-bladder-type',
+    order: '03',
+    name: 'PRESSURE TANK – BLADDER TYPE',
+    shortDescription:
+      'Varem Bladder Type pressure tanks available in both Horizontal and Vertical orientations for pressurized water systems.',
+    optionsSummary: 'Horizontal (20L–60L) · Vertical (60L–200L)',
+    badge: 'Horizontal & Vertical',
+    image: '/categories/bladder-pressure-tank.jpg',
+    supabaseCategoryNames: ['pressure tank – bladder type', 'pressure tanks'],
+    optionGroups: [
+      {
+        title: 'Horizontal Bladder Pressure Tanks',
+        subtitle: 'Compact horizontal orientation for booster pump setups.',
+        items: [
+          { name: 'Bladder Type Pressure Tank – Horizontal (20L)', detail: 'Orientation: Horizontal · Capacity: 20L', image: '/categories/bladder-pressure-tank.jpg' },
+          { name: 'Bladder Type Pressure Tank – Horizontal (40L)', detail: 'Orientation: Horizontal · Capacity: 40L', image: '/categories/bladder-pressure-tank.jpg' },
+          { name: 'Bladder Type Pressure Tank – Horizontal (60L)', detail: 'Orientation: Horizontal · Capacity: 60L', image: '/categories/bladder-pressure-tank.jpg' },
+        ],
+      },
+      {
+        title: 'Vertical Bladder Pressure Tanks',
+        subtitle: 'Space-saving vertical orientation for homes and commercial buildings.',
+        items: [
+          { name: 'Bladder Type Pressure Tank – Vertical (60L)', detail: 'Orientation: Vertical · Capacity: 60L', image: '/categories/bladder-pressure-tank.jpg' },
+          { name: 'Bladder Type Pressure Tank – Vertical (80L)', detail: 'Orientation: Vertical · Capacity: 80L', image: '/categories/bladder-pressure-tank.jpg' },
+          { name: 'Bladder Type Pressure Tank – Vertical (100L)', detail: 'Orientation: Vertical · Capacity: 100L', image: '/categories/bladder-pressure-tank.jpg' },
+          { name: 'Bladder Type Pressure Tank – Vertical (200L)', detail: 'Orientation: Vertical · Capacity: 200L', image: '/categories/bladder-pressure-tank.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'water-pump-jet-pump',
+    order: '04',
+    name: 'WATER PUMP – JET PUMP',
+    shortDescription:
+      'Eurostar Jet Pump series (DJM-50 to DJM-202) from 1/2 HP to 2 HP for dependable water supply and pressurized lines.',
+    optionsSummary: 'DJM-202 · DJM-152 · DJM-100 · DJM-75 · DJM-50',
+    badge: 'Eurostar Jet Series',
+    image: '/categories/jet-pump.jpg',
+    supabaseCategoryNames: ['water pump – jet pump', 'eurostar water pumps', 'pump'],
+    optionGroups: [
+      {
+        title: 'Eurostar Jet Pump Models',
+        subtitle: 'Select a model and horsepower to inquire.',
+        items: [
+          { name: 'Eurostar Jet Pump DJM-202 – 2 HP', detail: 'Model: DJM-202 · Horsepower: 2 HP', image: '/products/eurostar-djm-202.jpg' },
+          { name: 'Eurostar Jet Pump DJM-152 – 1.5 HP', detail: 'Model: DJM-152 · Horsepower: 1.5 HP', image: '/products/eurostar-djm-202.jpg' },
+          { name: 'Eurostar Jet Pump DJM-100 – 1 HP', detail: 'Model: DJM-100 · Horsepower: 1 HP', image: '/products/eurostar-djm-100.jpg' },
+          { name: 'Eurostar Jet Pump DJM-75 – 3/4 HP', detail: 'Model: DJM-75 · Horsepower: 3/4 HP', image: '/products/eurostar-djm-100.jpg' },
+          { name: 'Eurostar Jet Pump DJM-50 – 1/2 HP', detail: 'Model: DJM-50 · Horsepower: 1/2 HP', image: '/products/eurostar-djm-100.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'water-pump-booster',
+    order: '05',
+    name: 'WATER PUMP – BOOSTER',
+    shortDescription:
+      'Eurostar Booster Pump (DKM-50 – 1/2 HP) designed to boost household and commercial water pressure.',
+    optionsSummary: 'DKM-50 – 1/2 HP',
+    badge: 'Booster Series',
+    image: '/categories/booster-pump.jpg',
+    supabaseCategoryNames: ['water pump – booster', 'eurostar water pumps', 'pump'],
+    optionGroups: [
+      {
+        title: 'Eurostar Booster Pump',
+        subtitle: 'Reliable pressure boosting for residential pipelines.',
+        items: [
+          { name: 'Eurostar Booster Pump DKM-50 – 1/2 HP', detail: 'Model: DKM-50 · Horsepower: 1/2 HP', image: '/products/eurostar-dkm-50.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'water-pump-deep-well',
+    order: '06',
+    name: 'WATER PUMP – DEEP-WELL',
+    shortDescription:
+      'Eurostar Deep-Well Pumps (DPJ-100, DPJ-150, DPJ-200) from 1 HP to 2 HP for deep-well water extraction.',
+    optionsSummary: 'DPJ-100 (1 HP) · DPJ-150 (1.5 HP) · DPJ-200 (2 HP)',
+    badge: 'Deep-Well Series',
+    image: '/categories/deep-well-pump.jpg',
+    supabaseCategoryNames: ['water pump – deep-well', 'eurostar water pumps', 'pump'],
+    optionGroups: [
+      {
+        title: 'Eurostar Deep-Well Pump Models',
+        subtitle: 'Select the horsepower suited to your well depth and flow demand.',
+        items: [
+          { name: 'Eurostar Deep-Well Pump DPJ-100 – 1 HP', detail: 'Model: DPJ-100 · Horsepower: 1 HP', image: '/products/eurostar-submersible.jpg' },
+          { name: 'Eurostar Deep-Well Pump DPJ-150 – 1.5 HP', detail: 'Model: DPJ-150 · Horsepower: 1.5 HP', image: '/products/eurostar-dpj-200.jpg' },
+          { name: 'Eurostar Deep-Well Pump DPJ-200 – 2 HP', detail: 'Model: DPJ-200 · Horsepower: 2 HP', image: '/products/eurostar-dpj-200.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'water-heater-instantaneous',
+    order: '07',
+    name: 'WATER HEATER – INSTANTANEOUS',
+    shortDescription:
+      'Single-Point and Multi-Point instantaneous electric water heaters for on-demand hot water.',
+    optionsSummary: 'Single-Point Types · Multi-Point Types',
+    badge: 'On-Demand Hot Water',
+    image: '/categories/instantaneous-heater.jpg',
+    supabaseCategoryNames: ['water heater – instantaneous', 'water heaters'],
+    optionGroups: [
+      {
+        title: 'Instantaneous Water Heater Types',
+        subtitle: 'Available in Single-Point and Multi-Point configurations.',
+        items: [
+          { name: 'Instantaneous Water Heater – Single-Point Type', detail: 'Dedicated single shower / fixture heating', image: '/categories/instantaneous-heater.jpg' },
+          { name: 'Instantaneous Water Heater – Multi-Point Type', detail: 'Supplies hot water to multiple outlets', image: '/categories/instantaneous-heater.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'storage-heaters',
+    order: '08',
+    name: 'STORAGE HEATERS',
+    shortDescription:
+      'High-capacity electric storage water heaters for homes, apartments, and commercial establishments.',
+    optionsSummary: '25 · 35 · 50 · 100 gallons',
+    badge: '25 – 100 Gallons',
+    image: '/services/service-2.jpg',
+    supabaseCategoryNames: ['storage heaters', 'water heaters'],
+    optionGroups: [
+      {
+        title: 'Storage Heater Capacities',
+        subtitle: 'Available capacities from our official product lineup.',
+        items: [
+          { name: 'Storage Water Heater – 25 Gallons', detail: 'Capacity: 25 gallons', image: '/services/service-2.jpg' },
+          { name: 'Storage Water Heater – 35 Gallons', detail: 'Capacity: 35 gallons', image: '/services/service-2.jpg' },
+          { name: 'Storage Water Heater – 50 Gallons', detail: 'Capacity: 50 gallons', image: '/services/service-2.jpg' },
+          { name: 'Storage Water Heater – 100 Gallons', detail: 'Capacity: 100 gallons', image: '/services/service-2.jpg' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'storage-tanks',
+    order: '09',
+    name: 'STORAGE TANKS',
+    shortDescription:
+      'Durable Stainless Steel Tanks and Polyethylene (P.E.) Tanks for residential, commercial, and water station storage.',
+    optionsSummary: 'Stainless Steel & P.E. · 500L – 2000L',
+    badge: '500L – 2000L',
+    image: '/categories/storage-tanks.jpg',
+    supabaseCategoryNames: ['storage tanks', 'tank & storage'],
+    optionGroups: [
+      {
+        title: 'Stainless Steel Storage Tanks',
+        subtitle: 'Food-grade stainless steel water storage tanks.',
+        items: [
+          { name: 'Stainless Steel Storage Tank – 500L', detail: 'Material: Stainless Steel · Capacity: 500L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Stainless Steel Storage Tank – 775L', detail: 'Material: Stainless Steel · Capacity: 775L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Stainless Steel Storage Tank – 1000L', detail: 'Material: Stainless Steel · Capacity: 1000L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Stainless Steel Storage Tank – 1500L', detail: 'Material: Stainless Steel · Capacity: 1500L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Stainless Steel Storage Tank – 2000L', detail: 'Material: Stainless Steel · Capacity: 2000L', image: '/categories/storage-tanks.jpg' },
+        ],
+      },
+      {
+        title: 'Polyethylene (P.E.) Storage Tanks',
+        subtitle: 'Heavy-duty P.E. tanks for homes and commercial buildings.',
+        items: [
+          { name: 'Polyethylene (P.E.) Storage Tank – 500L', detail: 'Material: Polyethylene (P.E.) · Capacity: 500L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Polyethylene (P.E.) Storage Tank – 775L', detail: 'Material: Polyethylene (P.E.) · Capacity: 775L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Polyethylene (P.E.) Storage Tank – 1000L', detail: 'Material: Polyethylene (P.E.) · Capacity: 1000L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Polyethylene (P.E.) Storage Tank – 1500L', detail: 'Material: Polyethylene (P.E.) · Capacity: 1500L', image: '/categories/storage-tanks.jpg' },
+          { name: 'Polyethylene (P.E.) Storage Tank – 2000L', detail: 'Material: Polyethylene (P.E.) · Capacity: 2000L', image: '/categories/storage-tanks.jpg' },
+        ],
+      },
+    ],
+  },
 ];

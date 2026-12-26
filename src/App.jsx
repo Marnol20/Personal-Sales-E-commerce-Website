@@ -13,12 +13,18 @@ import InquiryModal from './components/InquiryModal';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import ProductDetailPage from './pages/ProductDetailPage';
+import CategoryDetailPage from './pages/CategoryDetailPage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
 import PackageDetailPage from './pages/PackageDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import ReviewsPage from './pages/ReviewsPage';
+import {
+  FaqsPage,
+  ReturnExchangePage,
+  TermsPage,
+} from './pages/CustomerServicePage';
 const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const AdminLayout = lazy(() => import('./components/admin/AdminLayout'));
@@ -95,6 +101,10 @@ export default function App() {
                   element={<ProductDetailPage onInquire={setInquiryProduct} />}
                 />
                 <Route
+                  path="/category/:slug"
+                  element={<CategoryDetailPage onInquire={setInquiryProduct} />}
+                />
+                <Route
                   path="/services"
                   element={<ServicesPage onInquire={setInquiryProduct} />}
                 />
@@ -107,6 +117,9 @@ export default function App() {
                   element={<PackageDetailPage onInquire={setInquiryProduct} />}
                 />
                 <Route path="/reviews" element={<ReviewsPage />} />
+                <Route path="/faqs" element={<FaqsPage />} />
+                <Route path="/return-and-exchange" element={<ReturnExchangePage />} />
+                <Route path="/terms" element={<TermsPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
               </Route>

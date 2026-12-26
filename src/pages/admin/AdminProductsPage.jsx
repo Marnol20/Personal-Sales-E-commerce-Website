@@ -69,6 +69,7 @@ export default function AdminProductsPage() {
   const [uploading, setUploading] = useState(false);
   const [bulkApplying, setBulkApplying] = useState(false);
   const [bulkReport, setBulkReport] = useState(null);
+  const [lightboxImage, setLightboxImage] = useState(null);
 
   const loadData = async () => {
     setLoading(true);
@@ -824,16 +825,21 @@ export default function AdminProductsPage() {
                     {form.gallery.map((imgUrl, idx) => (
                       <div
                         key={imgUrl}
-                        className="group relative h-16 w-16 overflow-hidden rounded-lg border border-slate-200 bg-slate-100"
+                        onClick={() => setLightboxImage(imgUrl)}
+                        title="Click to view full image"
+                        className="group relative h-16 w-16 cursor-zoom-in overflow-hidden rounded-lg border border-slate-200 bg-white transition-transform hover:scale-105 hover:border-sky-400"
                       >
                         <img
                           src={imgUrl}
                           alt={`Product ${idx + 1}`}
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain"
                         />
                         <button
                           type="button"
-                          onClick={() => handleRemoveGalleryImage(imgUrl)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleRemoveGalleryImage(imgUrl);
+                          }}
                           className="absolute right-0.5 top-0.5 rounded-full bg-navy-950/80 p-0.5 text-white hover:bg-red-600 cursor-pointer"
                           aria-label="Remove image"
                         >
@@ -972,6 +978,31 @@ export default function AdminProductsPage() {
               </button>
             </div>
           </div>
+        </div>
+      )}
+      {/* Full-Size Image Lightbox Preview */}
+      {lightboxImage && (
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-navy-950/85 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full size image preview"
+          onClick={() => setLightboxImage(null)}
+        >
+          <button
+            type="button"
+            onClick={() => setLightboxImage(null)}
+            className="absolute right-4 top-4 rounded-full bg-white/15 p-2 text-white transition-colors hover:bg-white/25 cursor-pointer"
+            aria-label="Close image preview"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <img
+            src={lightboxImage}
+            alt="Uploaded product preview"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[88vh] max-w-[92vw] rounded-xl bg-white object-contain p-2 shadow-2xl"
+          />
         </div>
       )}
     </div>
